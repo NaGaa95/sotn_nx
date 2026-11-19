@@ -20,6 +20,7 @@
 
 #include "config.h"
 #include "libc_shim.h"
+#include "nx2_platform.h"
 
 // fortify (_chk): ignore the object-size argument
 void *__memcpy_chk_fake(void *dst, const void *src, size_t n, size_t dstlen) {
@@ -92,7 +93,11 @@ long sysconf_fake(int name) {
     case BIONIC_SC_PAGESIZE:
     case BIONIC_SC_PAGE_SIZE: return 0x1000;
     case BIONIC_SC_NPROCESSORS_CONF:
+#ifdef __SWITCH2__
+    case BIONIC_SC_NPROCESSORS_ONLN: return nx2CoreCount();
+#else
     case BIONIC_SC_NPROCESSORS_ONLN: return 3;
+#endif
     case BIONIC_SC_PHYS_PAGES: return (3ll * 1024 * 1024 * 1024) / 0x1000;
     default: return -1;
   }
