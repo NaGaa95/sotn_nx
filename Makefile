@@ -18,7 +18,7 @@ endif
 TARGET		:=	sotn
 APP_TITLE	:=	Castlevania: Symphony of the Night
 APP_AUTHOR	:=	naga
-APP_VERSION	:=	1.0.3
+APP_VERSION	:=	1.0.4
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data
